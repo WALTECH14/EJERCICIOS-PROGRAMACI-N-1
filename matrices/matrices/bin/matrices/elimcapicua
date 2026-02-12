@@ -1,0 +1,52 @@
+import java.util.Scanner;
+public class elimcapicua{
+public static int v[];
+public static int n;
+public static void llenar() {
+int i,x;
+Scanner leer = new Scanner(System.in);
+for(i = 0; i < n; i++) {
+x = leer.nextInt();
+v[i] = x;
+}
+}
+public static void mostrar() {
+int i;
+for(i = 0; i < n; i++) {
+System.out.print(v[i]+" ");
+}
+System.out.println();
+}
+public static int esCap(int x) {
+int r,nue,k,d;
+r = x; nue = 0; k = 0;
+while (r != 0) {
+d = r % 10;
+nue = nue * 10 + d;
+r = r / 10;
+}
+if(nue == x)
+k = 1;
+return k;
+}
+public static void eliminarCapicuas() {
+int i = 0,j;
+while(i < n) {
+if(esCap(v[i]) == 1) {
+for(j = i; j < n-1; j++)
+v[j] = v[j+1];
+n = n - 1;
+}else
+i = i + 1;
+}
+}
+public static void main(String[] args) {
+Scanner leer = new Scanner(System.in);
+n = leer.nextInt();
+v = new int[n];
+llenar();
+mostrar();
+eliminarCapicuas();
+mostrar();
+}
+}

@@ -1,0 +1,44 @@
+import java.util.Scanner;
+
+public class matriz_uno{
+    public static int v[][];
+    public static int n,m;
+    public static void llenar(){
+    int i,j;
+    Scanner sc=new Scanner(System.in);
+    for(i=0;i<n;i++){
+        for(j=0;j<m;j++){
+            v[i][j]=sc.nextInt();
+        }
+    }
+    }
+    static public void mostrar(){
+       int i,j;
+       for(i=0;i<n;i++) {
+    	   for(j=0;j<m;j++) {
+    		   System.out.print(v[i][j]+"\t");
+    	   }
+    	   System.out.println();
+       }
+    }
+    public static void mostrarMayorcol(){
+        int i,j,may;
+        for(i=0;i<m;i++){
+            may=0;
+            for(j=0;j<n;j++){
+                if(v[i][j]>may){
+                    may=v[i][j];
+                }
+                System.out.println(may);
+            }
+        }
+    }
+    public static void main(String[] args){
+        Scanner sc=new Scanner(System.in);
+        n=sc.nextInt();
+        m=sc.nextInt();
+        v=new int[n][m];
+        llenar();
+        mostrar();
+        mostrarMayorcol();
+    }
